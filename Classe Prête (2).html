@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Classe Prête</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: bandeau, filtres par niveau et par type, grille de documents façon cahier, panier en tiroir, commande par WhatsApp */
+:root{
+  --bg:#F2F5F1; --surface:#FFFFFF; --fg:#13211B; --muted:#56655D; --line:#D7DFD9;
+  --green:#1F5B45; --green-fg:#FFFFFF; --chalk:#E9B72E; --chalk-fg:#13211B;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1713; --surface:#16231D; --fg:#EAF2ED; --muted:#9DB0A5; --line:#27382F;
+  --green:#6FCB9F; --green-fg:#0E1713; --chalk:#F0C646; --chalk-fg:#13211B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1713; --surface:#16231D; --fg:#EAF2ED; --muted:#9DB0A5; --line:#27382F;
+  --green:#6FCB9F; --green-fg:#0E1713; --chalk:#F0C646; --chalk-fg:#13211B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.brand span{color:var(--green)}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--green);color:var(--green-fg);border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer}
+.cartbtn b{background:var(--chalk);color:var(--chalk-fg);border-radius:99px;min-width:22px;padding:0 6px;text-align:center;font-size:.85rem}
+.hero{padding:30px 0 16px;display:grid;gap:8px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;letter-spacing:-.02em;max-width:20ch}
+.hero p{margin:0;color:var(--muted);max-width:56ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.step{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;font-size:.88rem}
+.step b{display:block;font-family:var(--font-display)}
+.step span{color:var(--muted)}
+.pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;margin-top:4px}
+.pm{font-weight:600;font-size:.85rem;border-radius:6px;padding:3px 10px}
+.pm.om{background:#FF7900;color:#14172B}
+.pm.mtn{background:#FFCC00;color:#14172B}
+.num{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums;margin-right:10px;user-select:all}
+details{font-size:.85rem;color:var(--muted)}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
+.price s{font-weight:400;color:var(--muted);font-size:.85rem}
+.sect{margin-top:40px;display:grid;gap:12px}
+.sect h2{font-size:1.4rem}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.about p{margin:0 0 8px;color:var(--muted);max-width:60ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.facts li{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:.9rem}
+.facts b{font-family:var(--font-display)}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0;color:var(--fg);font-size:.95rem}
+.faq summary{color:var(--fg);font-weight:600}
+.faq p{margin:6px 0 0;color:var(--muted)}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.flabel{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cover{padding:14px 14px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--green);color:var(--green-fg);
+  background-image:repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.12) 21px 22px)}
+.cover .lvl{font-family:var(--font-display);font-weight:700;font-size:2rem;line-height:1}
+.cover .sub{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.cover .sub i{font-style:normal;background:var(--chalk);color:var(--chalk-fg);border-radius:4px;padding:0 6px}
+.body{padding:12px 14px 14px;display:grid;gap:8px;min-width:0;flex:1;align-content:start}
+.body h3{font-size:1.02rem;font-weight:500}
+.desc{margin:0;color:var(--muted);font-size:.86rem}
+.price{font-family:var(--font-display);font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center}
+select{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 8px}
+.add{background:var(--green);color:var(--green-fg);border:0;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.shade{position:fixed;inset:0;background:rgba(5,12,9,.55);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:30;display:flex;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) 16px;gap:12px;overflow-y:auto;border-left:1px solid var(--line)}
+.drawer h2{font-size:1.25rem}
+.top{display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--muted)}
+.line button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;cursor:pointer;align-self:start}
+.total{display:flex;justify-content:space-between;font-family:var(--font-display);font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+input,textarea{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px;color:var(--fg)}
+.order{background:var(--chalk);color:var(--chalk-fg);border:0;border-radius:8px;padding:11px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.82rem;margin:0}
+.empty{color:var(--muted);padding:20px 0;text-align:center}
+.none{color:var(--muted);grid-column:1/-1;padding:20px 0}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Classe <span>Prête</span></div>
+    <button class="cartbtn" id="open" aria-label="Ouvrir le panier">Panier <b id="count">0</b></button>
+  </header>
+
+  <section class="hero">
+    <h1>Fiches de leçon et épreuves prêtes pour la classe</h1>
+    <p>Fiches de leçon, épreuves sommatives, documents de planification et méthodologies pour les enseignants du primaire, du SIL au CM2. Disponibles en Word (modifiable) et en PDF, reçus par WhatsApp.</p>
+    <div class="steps">
+      <div class="step"><b>1. Choisissez</b><span>Votre classe et le type de document.</span></div>
+      <div class="step"><b>2. Commandez</b><span>Le panier prépare votre message WhatsApp.</span></div>
+      <div class="step"><b>3. Payez et recevez</b><span>Orange Money ou MTN MoMo, puis envoi du fichier.</span></div>
+    </div>
+    <div class="pay" aria-label="Moyens de paiement"><b>Moyens de paiement</b>
+      <span class="pm om">Orange Money</span><span class="num">657 22 45 14</span>
+      <span class="pm mtn">MTN Mobile Money</span><span class="num">680 21 39 06</span>
+      <span class="note">Nom du titulaire : Voutmossa Aimé Parfait. Payez après confirmation de votre commande sur WhatsApp.</span></div>
+    <p class="note" style="margin-top:6px">WhatsApp : <b id="waShow"></b></p>
+  </section>
+
+  <div class="flabel">Niveau</div>
+  <div class="fgroup" id="fLevel" role="group" aria-label="Niveau"></div>
+  <div class="flabel">Type de document</div>
+  <div class="fgroup" id="fType" role="group" aria-label="Type de document"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="sect" id="apropos">
+    <h2>Qui prépare ces documents</h2>
+    <div class="about">
+      <div>
+        <p>Je suis Voutmossa Aimé Parfait, instituteur au Groupe scolaire bilingue Islamique AL-AQSSA et en formation CAPIEMP à l'ENIEG de Ngaoundéré. Titulaire d'une licence en géographie de l'Université de Ngaoundéré.</p>
+        <p>Ces documents viennent de mon travail de préparation de classe, utilisés dans ma propre classe. Elles suivent le curriculum MINEDUB et sont faites pour gagner du temps en classe.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Formats</b> : Word modifiable et PDF</li>
+        <li><b>Niveaux</b> : SIL, CP, CE1, CE2, CM1, CM2</li>
+        <li><b>Garantie</b> : fichier illisible ou incomplet, remplacé gratuitement</li>
+        <li><b>Contact</b> : WhatsApp <span class="wa2"></span>, Ngaoundéré</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect faq" id="faq">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Comment commander ?</summary><p>Ajoutez vos documents au panier, puis cliquez sur « Envoyer la commande sur WhatsApp ». Je confirme votre commande et le total.</p></details>
+    <details><summary>Comment payer ?</summary><p>Par Orange Money ou MTN Mobile Money, après ma confirmation. Les numéros sont affichés en haut de la page, au nom de Voutmossa Aimé Parfait.</p></details>
+    <details><summary>Quand reçois-je mon fichier ?</summary><p>Dès que j'ai vérifié votre paiement, j'envoie le fichier sur WhatsApp. Écrivez-moi si vous ne le recevez pas.</p></details>
+    <details><summary>Quelle est la différence entre Word et PDF ?</summary><p>Le Word se modifie : vous adaptez le document à votre classe. Le PDF s'imprime directement. Le choix Word + PDF donne les deux.</p></details>
+    <details><summary>Puis-je modifier les documents ?</summary><p>Oui, avec la version Word. Les documents sont destinés à votre usage personnel et à celui de votre classe : merci de ne pas les revendre.</p></details>
+    <details><summary>Je ne trouve pas mon niveau ou ma discipline.</summary><p>Écrivez-moi sur WhatsApp : je peux préparer un document sur mesure.</p></details>
+  </section>
+
+  <footer>Prix en FCFA. Fichiers numériques envoyés par WhatsApp après paiement. Écrivez-nous pour une commande sur mesure.</footer>
+</div>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Panier">
+  <div class="top"><h2>Votre panier</h2><button class="x" id="close">Fermer</button></div>
+  <div id="lines"></div>
+  <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+  <label for="cname">Votre nom<input id="cname" autocomplete="name" placeholder="Ex. M. Aimé"></label>
+  <label for="cschool">École (facultatif)<input id="cschool" placeholder="Ex. EPP Bamyanga"></label>
+  <p class="note">Paiement après confirmation de la commande : Orange Money 657 22 45 14 ou MTN Mobile Money 680 21 39 06, au nom de Voutmossa Aimé Parfait.</p>
+  <a class="order" id="wa" href="#" target="_blank" rel="noopener">Envoyer la commande sur WhatsApp</a>
+  <button class="ghost" id="copy">Copier le message de commande</button>
+  <pre id="preview"></pre>
+  <p class="note" id="status" role="status"></p>
+</aside>
+
+<script>
+// Modifiez ces deux lignes : votre numéro WhatsApp (indicatif 237, sans + ni espaces) et son affichage.
+var WA_NUMBER = "237657207761";
+var WA_DISPLAY = "+237 657 20 77 61";
+
+// Catalogue : un produit par niveau pour les fiches et les épreuves, un par discipline pour les méthodologies.
+var PRICE_LESSON = 2000, PRICE_EXAM = 2000, PRICE_METHOD = 3500;
+var PRODUCTS = [];
+var CLASSES = ["SIL","CP","CE1","CE2","CM1","CM2"];
+CLASSES.forEach(function(c){
+  if(c==="CM1")return; /* CM1 : fiches détaillées par UA et discipline, plus bas */
+  PRODUCTS.push({id:PRODUCTS.length+1,name:"Fiches de leçon "+c,level:c,type:"Fiches de leçon",subj:"Toutes disciplines",price:PRICE_LESSON,desc:"Fiches de leçon complètes pour la classe de "+c+", prêtes à imprimer ou à modifier.",more:["Fiches rédigées pour la classe de "+c+", par discipline","Objectifs, matériel et déroulement étape par étape","Évaluation et trace écrite de chaque leçon","Élaborées à partir du curriculum MINEDUB"]});
+});
+CLASSES.forEach(function(c){
+  if(c==="CM1")return; /* CM1 : épreuves détaillées plus bas */
+  PRODUCTS.push({id:PRODUCTS.length+1,name:"Épreuve sommative "+c,level:c,type:"Épreuves sommatives",subj:"Évaluation",price:PRICE_EXAM,desc:"Épreuve sommative de la classe de "+c+", avec en-tête et barème.",more:["Épreuve prête à imprimer pour la classe de "+c,"En-tête, consignes claires et barème de notation","Version Word modifiable pour l'adapter à votre école"]});
+});
+["Français","Mathématiques","Sciences et technologie","Sciences humaines et sociales","Anglais","Éducation physique et artistique"].forEach(function(d){
+  PRODUCTS.push({id:PRODUCTS.length+1,name:"Méthodologie : "+d,level:"Enseignant",type:"Méthodologies",subj:d,price:PRICE_METHOD,desc:"Démarche d'enseignement en "+d.toLowerCase()+" : étapes, activités et exemples d'application.",more:["Principes et démarche pour enseigner "+d.toLowerCase(),"Étapes d'une séance, de l'éveil à l'évaluation","Activités types et exemples d'application","Utile pour les élèves-maîtres, les stagiaires et le CAPIEMP"]});
+});
+// CM1 : fiches déjà réalisées, par unité d'apprentissage (UA) et par discipline, une fiche = une leçon de 45 min.
+var CAN8 = "Modèle en 8 étapes : Éveil, Révision, Motivation, Découverte, Recherche, Confrontation, Synthèse, Évaluation";
+var CAN9 = "Modèle en 9 étapes : Éveil, Révision, Motivation, Découverte, Modelage, Pratique guidée, Pratique autonome, Généralisation, Évaluation";
+var CM1_UA = [
+  {ua:"UA 1",theme:"La nature",can:CAN8,items:[["Français",19],["Mathématiques",19],["Sciences et technologies",18],["Sciences humaines et sociales",30],["Langues et cultures nationales",9],["TIC",6]]},
+  {ua:"UA 3",theme:"L'école",can:CAN8,items:[["Français",0],["Mathématiques",18],["Sciences et technologies",21],["Sciences humaines et sociales",27],["Langues et cultures nationales",3],["TIC",7],["Anglais",11]]},
+  {ua:"UA 4",theme:"Les métiers",can:CAN9,items:[["Français",33],["Mathématiques",23],["Sciences et technologies",16],["Sciences humaines et sociales",25],["Langues et cultures nationales",6],["TIC",13],["Anglais",12]]}
+];
+CM1_UA.forEach(function(u){
+  u.items.forEach(function(it){
+    var n=it[1], lib = n? n+" fiches" : "Fiches";
+    PRODUCTS.push({id:PRODUCTS.length+1,name:"CM1, "+u.ua+" : "+it[0],level:"CM1",type:"Fiches de leçon",subj:u.ua+" · "+u.theme,price:PRICE_LESSON,
+      desc:lib+" de "+it[0].toLowerCase()+", centre d'intérêt « "+u.theme+" », classe de CM1.",
+      more:[lib+" de "+it[0].toLowerCase()+" (une fiche par leçon de 45 minutes)",u.can,"Élaborées à partir du curriculum MINEDUB 2018, niveau 3 (CM1-CM2)","Prévues pour une classe de 47 élèves, adaptables"]});
+  });
+});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"CM1, UA 2 : leçons choisies",level:"CM1",type:"Fiches de leçon",subj:"UA 2 · Le village, la ville",price:PRICE_LESSON,
+  desc:"Fiches de leçon du centre d'intérêt « Le village, la ville », classe de CM1.",
+  more:["Grammaire, conjugaison, orthographe, nombres et calculs, mesures et grandeurs","TIC, éducation morale (modestie) et éducation civique (hymne national)","Modèle en étapes, de l'Éveil à l'Évaluation, 45 minutes"]});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"Épreuve CM1 : Français, « Le village, la ville »",level:"CM1",type:"Épreuves sommatives",subj:"Français",price:PRICE_EXAM,
+  desc:"Évaluation de français sur 40 avec corrigé et barème.",
+  more:["Texte, compréhension, grammaire, vocabulaire, conjugaison, orthographe et situation d'intégration","QCM, exercices à trous, appariement et identification","Questions classées selon la taxonomie de Bloom","Corrigé, barème et tableau de spécification"]});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"Épreuve CM1 : Mathématiques",level:"CM1",type:"Épreuves sommatives",subj:"Mathématiques",price:PRICE_EXAM,
+  desc:"Épreuve de mathématiques sur 40 avec corrigé, issue des activités d'intégration.",
+  more:["Nombres et calcul, mesures et grandeurs (périmètres), géométrie et espace","Une situation d'intégration par partie","Questions classées selon la taxonomie de Bloom","Corrigé avec barème"]});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"Épreuve CM1 : TIC",level:"CM1",type:"Épreuves sommatives",subj:"TIC",price:PRICE_EXAM,
+  desc:"Épreuve simple de TIC sur 20, 45 minutes, sans ordinateur, avec corrigé.",
+  more:["Traitement de texte, document texte et éthique","Version papier uniquement","Corrigé inclus"]});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"Documents de planification : projets pédagogiques et répartitions mensuelles",level:"SIL-CM2",type:"Planification",subj:"Planification",price:18000,
+  desc:"Projets pédagogiques de toutes les classes et répartitions mensuelles.",
+  more:["Projets pédagogiques de toutes les classes","Répartitions mensuelles","Tableaux modifiables dans Word pour les adapter à votre école"]});
+PRODUCTS.push({id:PRODUCTS.length+1,name:"Accompagnement en rédaction de mémoire",level:"Enseignant",type:"Accompagnement",subj:"Mémoire",price:7000,formats:["À distance par WhatsApp"],desc:"Aide à la rédaction : plan, problématique, hypothèses, méthodologie et relecture.",more:["Choix et formulation du sujet et de la problématique","Plan détaillé, hypothèses et méthodologie de recherche","Relecture et conseils de mise en forme","Accompagnement à distance par WhatsApp"]});
+// Packs : fiches + épreuve d'une classe, et pack complet, avec 10 % de réduction.
+var DISCOUNT = 0.10;
+CLASSES.forEach(function(c){
+  if(c==="CM1")return;
+  var full = PRICE_LESSON+PRICE_EXAM, p = Math.round(full*(1-DISCOUNT));
+  PRODUCTS.push({id:PRODUCTS.length+1,name:"Pack "+c+" : fiches + épreuve",level:c,type:"Packs",subj:"Pack",price:p,was:full,tag:"-10 %",desc:"Les fiches de leçon et l'épreuve sommative du "+c+" à prix réduit.",more:["Fiches de leçon "+c,"Épreuve sommative "+c,"Vous économisez "+fmt(full-p)]});
+});
+(function(){var full=CLASSES.length*(PRICE_LESSON+PRICE_EXAM);var p=Math.round(full*(1-DISCOUNT));
+  PRODUCTS.push({id:PRODUCTS.length+1,name:"Pack complet SIL à CM2",level:"SIL-CM2",type:"Packs",subj:"Pack",price:p,was:full,tag:"Meilleure offre",desc:"Toutes les fiches de leçon et toutes les épreuves sommatives, du SIL au CM2.",more:["Fiches de leçon de chaque classe, du SIL au CM2","Épreuves sommatives de chaque classe","Vous économisez "+fmt(full-p)]});})();
+var LEVELS = ["Tous","SIL","CP","CE1","CE2","CM1","CM2","Enseignant"];
+var TYPES = ["Tous","Fiches de leçon","Épreuves sommatives","Packs","Planification","Méthodologies","Accompagnement"];
+var cart = [], level = "Tous", type = "Tous";
+
+function fmt(n){return n.toLocaleString("fr-FR").replace(/ | /g," ")+" FCFA";}
+function $(id){return document.getElementById(id);}
+function prod(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function chips(list,cur,attr){
+  return list.map(function(c){return '<button class="chip" '+attr+'="'+esc(c)+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'</button>';}).join("");
+}
+function renderFilters(){ $("fLevel").innerHTML=chips(LEVELS,level,"data-level"); $("fType").innerHTML=chips(TYPES,type,"data-type"); }
+function renderGrid(){
+  var list = PRODUCTS.filter(function(p){return (level==="Tous"||p.level===level)&&(type==="Tous"||p.type===type);});
+  $("grid").innerHTML = list.length ? list.map(function(p){
+    var inCart = cart.some(function(l){return l.id===p.id;});
+    return '<article class="card"><div class="cover"><div class="sub"><span>'+esc(p.subj)+'</span><i>'+esc(p.type)+'</i></div><div class="lvl">'+esc(p.level)+'</div></div>'+
+      '<div class="body"><h3>'+esc(p.name)+'</h3><p class="desc">'+esc(p.desc)+'</p>'+(p.more?'<details><summary>Voir le contenu</summary><ul>'+p.more.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></details>':'')+'<div class="price">'+(p.was?'<s>'+fmt(p.was)+'</s> ':'')+fmt(p.price)+'</div>'+
+      '<div class="row"><select id="fmt'+p.id+'" aria-label="Format pour '+esc(p.name)+'">'+(p.formats||["Word","PDF","Word + PDF"]).map(function(f){return '<option>'+f+'</option>';}).join('')+'</select>'+
+      '<button class="add" data-add="'+p.id+'"'+(inCart?' disabled':'')+'>'+(inCart?'Au panier':'Ajouter')+'</button></div></div></article>';
+  }).join("") : '<p class="none">Aucun document pour cette combinaison. Écrivez-nous : nous pouvons le préparer sur mesure.</p>';
+}
+function sum(){return cart.reduce(function(t,l){return t+prod(l.id).price;},0);}
+function orderText(){
+  var lines = cart.map(function(l){var p=prod(l.id);return "- "+p.name+" ("+p.level+", "+l.fmt+") : "+fmt(p.price);}).join("\n");
+  var name=$("cname").value.trim(), school=$("cschool").value.trim();
+  return "Bonjour, je souhaite commander ces documents :\n"+lines+"\n\nTotal : "+fmt(sum())+"\nNom : "+(name||"...")+(school?"\nÉcole : "+school:"")+
+    "\nPaiement : Orange Money ou MTN Mobile Money. Envoi par WhatsApp après paiement.";
+}
+function renderCart(){
+  $("count").textContent = cart.length;
+  $("total").textContent = fmt(sum());
+  $("lines").innerHTML = cart.length ? cart.map(function(l,i){
+    var p=prod(l.id);
+    return '<div class="line"><div><b>'+esc(p.name)+'</b><br><small>'+esc(p.level)+' · '+esc(l.fmt)+' · '+fmt(p.price)+'</small></div><button data-del="'+i+'">Retirer</button></div>';
+  }).join("") : '<div class="empty">Votre panier est vide.</div>';
+  $("preview").textContent = cart.length ? orderText() : ""; $("preview").hidden = !cart.length;
+  $("wa").href = "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(orderText());
+  $("wa").hidden = !cart.length; $("copy").hidden = !cart.length;
+}
+function openCart(o){ $("drawer").hidden=!o; $("shade").hidden=!o; if(o)$("close").focus(); }
+
+$("fLevel").addEventListener("click",function(e){var v=e.target.getAttribute("data-level"); if(!v)return; level=v; renderFilters(); renderGrid();});
+$("fType").addEventListener("click",function(e){var v=e.target.getAttribute("data-type"); if(!v)return; type=v; renderFilters(); renderGrid();});
+$("grid").addEventListener("click",function(e){
+  var id=e.target.getAttribute("data-add"); if(!id)return; id=+id;
+  if(!cart.some(function(l){return l.id===id;})) cart.push({id:id,fmt:$("fmt"+id).value});
+  renderCart(); renderGrid();
+});
+$("lines").addEventListener("click",function(e){
+  var d=e.target.getAttribute("data-del"); if(d===null)return; cart.splice(+d,1); renderCart(); renderGrid();
+});
+["cname","cschool"].forEach(function(id){$(id).addEventListener("input",renderCart);});
+$("open").onclick=function(){openCart(true);};
+$("close").onclick=$("shade").onclick=function(){openCart(false);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openCart(false);});
+$("copy").onclick=function(){
+  var t=orderText(), st=$("status");
+  function fallback(){var r=document.createRange();r.selectNodeContents($("preview"));var s=getSelection();s.removeAllRanges();s.addRange(r);st.textContent="Sélectionnez le texte et copiez-le, puis collez-le dans WhatsApp au "+WA_DISPLAY+".";}
+  try{navigator.clipboard.writeText(t).then(function(){st.textContent="Message copié. Collez-le dans WhatsApp au "+WA_DISPLAY+".";},fallback);}catch(err){fallback();}
+};
+$("waShow").textContent=WA_DISPLAY; Array.prototype.forEach.call(document.querySelectorAll(".wa2"),function(e){e.textContent=WA_DISPLAY;});
+renderFilters(); renderGrid(); renderCart();
+</script>
+
+</body></html>
